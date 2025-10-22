@@ -404,12 +404,6 @@ h1.title{
   justify-content:center;
   background:rgba(255,255,255,0.5); /* 50% opacity */
   backdrop-filter:blur(8px);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 900ms ease;
-}
-
-.letter.show{
   opacity:1;
   pointer-events:auto;
 }
@@ -422,10 +416,11 @@ h1.title{
   width:clamp(340px,70%,620px);
   color:#123;
   line-height:1.9;
-  transform:translateY(30px);
-  opacity:0;
-  transition:transform 1s cubic-bezier(.2,.9,.3,1), opacity 1s ease;
+  transform:translateY(0);
+  opacity:1;
   position:relative;
+  max-height:80vh;
+  overflow-y:auto;
 }
 
 /* Card show */
@@ -581,30 +576,15 @@ h1.title{
 </div>
 
 <script>
-const envelope = document.getElementById('envelope');
+// Show the letter immediately
 const letter = document.getElementById('letter');
 const card = document.getElementById('card');
 const signature = document.getElementById('signature');
 const floralDecoration = document.querySelector('.floral-decoration');
 
-let opened = false;
-envelope.addEventListener('click', () => {
-  if(opened) return;
-  opened = true;
-  envelope.classList.add('open');
-
-  setTimeout(() => {
-    letter.classList.add('show');
-    setTimeout(()=>card.classList.add('show'),300);
-    revealParas();
-    smoothScroll(letter);
-  }, 800);
-});
-
-// smooth scroll into view
-function smoothScroll(el){
-  el.scrollIntoView({behavior:"smooth"});
-}
+letter.classList.add('show');
+card.classList.add('show');
+revealParas();
 
 // Paragraph reveal from bottom with fade-in and elegant stagger
 function revealParas(){
